@@ -1,0 +1,50 @@
+<div class="detail-container">
+    <div *ngIf="isLoading" class="spinner-container">
+      <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    </div>
+  
+    <div *ngIf="!isLoading && component">
+      <a mat-button routerLink="/components" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Components
+      </a>
+  
+      <mat-card>
+        <div class="detail-layout">
+          <div class="image-container">
+            <img [src]="component.imageUrl || 'assets/placeholder.png'" alt="{{ component.name }}">
+          </div>
+          <div class="info-container">
+            <mat-card-header>
+              <mat-card-title>{{ component.name }}</mat-card-title>
+              <mat-card-subtitle>{{ component.brand }} | {{ component.category }}</mat-card-subtitle>
+            </mat-card-header>
+            
+            <mat-card-content>
+              <p class="price">{{ component.currentPrice | currency:'USD' }}</p>
+              <h3>Specifications</h3>
+              <ul>
+                <li *ngFor="let spec of component.specs | keyvalue">
+                  <strong>{{ spec.key }}:</strong> {{ spec.value }}
+                </li>
+              </ul>
+            </mat-card-content>
+  
+            <mat-card-actions *ngIf="isLoggedIn">
+              <button mat-raised-button color="primary" (click)="trackComponent()">
+                <mat-icon>track_changes</mat-icon> Track Component
+              </button>
+              <button mat-stroked-button color="primary" (click)="setPriceAlert()">
+                <mat-icon>notifications</mat-icon> Set Price Alert
+              </button>
+            </mat-card-actions>
+             <mat-card-actions *ngIf="!isLoggedIn">
+              <p>
+                <a routerLink="/login">Login</a> to track components and set alerts.
+              </p>
+            </mat-card-actions>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+  </div>

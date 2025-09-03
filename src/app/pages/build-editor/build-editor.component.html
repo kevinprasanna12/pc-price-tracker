@@ -1,0 +1,48 @@
+<div class="editor-container">
+    <h1>{{ isEditMode ? 'Edit Your Build' : 'Create a New Build' }}</h1>
+    <div *ngIf="isLoading" class="spinner-container">
+        <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    </div>
+    
+    <form [formGroup]="buildForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+      <mat-card class="form-card">
+        <mat-card-content>
+          <mat-form-field appearance="outline">
+            <mat-label>Build Name</mat-label>
+            <input matInput formControlName="name" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description"></textarea>
+          </mat-form-field>
+        </mat-card-content>
+      </mat-card>
+  
+      <h2>Components</h2>
+      <div class="component-grid" formGroupName="components">
+        <mat-card *ngFor="let category of componentCategories">
+          <mat-card-header>
+            <mat-card-title>{{ category }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <mat-form-field appearance="outline">
+              <mat-label>Select {{ category }}</mat-label>
+              <mat-select [formControlName]="category">
+                <mat-option [value]="null">None</mat-option>
+                <mat-option *ngFor="let comp of availableComponents[category]" [value]="comp._id">
+                  {{ comp.name }} ({{ comp.currentPrice | currency }})
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </mat-card-content>
+        </mat-card>
+      </div>
+  
+      <div class="summary-actions">
+        <h2>Total Price: <span class="price">{{ totalPrice | currency }}</span></h2>
+        <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+          {{ isEditMode ? 'Update Build' : 'Save Build' }}
+        </button>
+      </div>
+    </form>
+  </div>

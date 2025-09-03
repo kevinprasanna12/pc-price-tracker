@@ -1,0 +1,41 @@
+.home-container {
+    text-align: center;
+  }
+  
+  .hero {
+    padding: 60px 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+  }
+  
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+  
+  .hero p {
+    font-size: 1.25rem;
+    color: #616161;
+  }
+  
+  .cta-buttons {
+    margin-top: 32px;
+  }
+  
+  .cta-buttons a {
+    margin: 0 10px;
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+  
+  .features {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 48px;
+  }
+  
+  .features mat-card {
+    flex: 1;
+    max-width: 350px;
+  }

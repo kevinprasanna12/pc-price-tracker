@@ -1,0 +1,42 @@
+<div class="builds-container">
+    <h1>Public PC Builds</h1>
+    <p>See what others are building and get inspired!</p>
+  
+    <div *ngIf="isLoading" class="spinner-container">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    </div>
+  
+    <div *ngIf="!isLoading && builds.length > 0">
+      <div class="build-list">
+        <mat-card *ngFor="let build of builds" class="build-card" [routerLink]="['/my-builds/edit', build._id]">
+          <mat-card-header>
+            <mat-card-title>{{ build.name }}</mat-card-title>
+            <mat-card-subtitle>by {{ build.user.username }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="total-price">{{ build.totalPrice | currency:'USD' }}</p>
+            <p class="component-count">{{ build.components.length }} components</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-icon-button (click)="likeBuild(build._id, $event)" matTooltip="Like this build">
+              <mat-icon>thumb_up</mat-icon>
+              <span>{{ build.likes.length }}</span>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+  
+      <mat-paginator 
+        [length]="totalBuilds" 
+        [pageSize]="pageSize" 
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="handlePageEvent($event)"
+        aria-label="Select page of public builds">
+      </mat-paginator>
+  
+    </div>
+  
+    <div *ngIf="!isLoading && builds.length === 0" class="no-results">
+      <h3>No public builds available at the moment.</h3>
+    </div>
+  </div>

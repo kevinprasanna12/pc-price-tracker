@@ -1,0 +1,43 @@
+.profile-container {
+    max-width: 900px;
+    margin: auto;
+  }
+  
+  mat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .new-build-btn {
+    margin-left: auto;
+  }
+  
+  .spinner-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+  }
+  
+  .mat-list-item {
+    height: auto !important;
+    padding: 16px 0 !important;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .build-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+  
+  .no-results {
+    text-align: center;
+    padding: 40px;
+    color: #757575;
+  }
+  
+  .no-results a {
+    margin-top: 16px;
+  }

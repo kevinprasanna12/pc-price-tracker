@@ -1,0 +1,60 @@
+<div class="list-container">
+    <h1>Browse PC Components</h1>
+    
+    <mat-card class="filter-card">
+      <mat-card-content>
+        <form class="filter-form" (ngSubmit)="onFilterChange()">
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select [(ngModel)]="filters.category" name="category" (selectionChange)="onFilterChange()">
+              <mat-option *ngFor="let category of categories" [value]="category">{{ category }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline">
+            <mat-label>Brand</mat-label>
+            <input matInput [(ngModel)]="filters.brand" name="brand" placeholder="e.g., Intel, Nvidia">
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Min Price</mat-label>
+            <input matInput type="number" [(ngModel)]="filters.minPrice" name="minPrice" placeholder="0">
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Max Price</mat-label>
+            <input matInput type="number" [(ngModel)]="filters.maxPrice" name="maxPrice" placeholder="1000">
+          </mat-form-field>
+  
+          <div class="filter-actions">
+            <button mat-raised-button color="primary" type="submit">Apply Filters</button>
+            <button mat-button (click)="clearFilters()" type="button">Clear</button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  
+    <div *ngIf="isLoading" class="spinner-container">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    </div>
+    
+    <div *ngIf="!isLoading && components.length > 0" class="component-grid">
+      <mat-card *ngFor="let component of components" class="component-card">
+        <img mat-card-image [src]="component.imageUrl || 'assets/placeholder.png'" alt="{{ component.name }}">
+        <mat-card-header>
+          <mat-card-title>{{ component.name }}</mat-card-title>
+          <mat-card-subtitle>{{ component.brand }} - {{ component.category }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="price">{{ component.currentPrice | currency:'USD' }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <a mat-button color="primary" [routerLink]="['/component', component._id]">View Details</a>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+    
+    <div *ngIf="!isLoading && components.length === 0" class="no-results">
+      <h3>No components found matching your criteria.</h3>
+    </div>
+  </div>

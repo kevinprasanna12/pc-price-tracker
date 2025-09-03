@@ -1,0 +1,27 @@
+<mat-toolbar color="primary">
+    <a routerLink="/" class="logo">
+      <mat-icon>desktop_windows</mat-icon>
+      <span>PC Price Tracker</span>
+    </a>
+  
+    <div class="nav-links">
+      <a mat-button routerLink="/components">Browse Components</a>
+      <a mat-button routerLink="/builds">Public Builds</a>
+    </div>
+  
+    <span class="spacer"></span>
+  
+    <div *ngIf="currentUser; else guestView">
+      <a mat-button routerLink="/my-builds/new">New Build</a>
+      <a mat-button routerLink="/profile">
+        <mat-icon>account_circle</mat-icon>
+        Profile
+      </a>
+      <button mat-button (click)="logout()">Logout</button>
+    </div>
+  
+    <ng-template #guestView>
+      <a mat-button routerLink="/login">Login</a>
+      <a mat-raised-button color="accent" routerLink="/register">Register</a>
+    </ng-template>
+  </mat-toolbar>

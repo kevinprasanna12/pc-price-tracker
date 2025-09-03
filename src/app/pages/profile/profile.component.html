@@ -1,0 +1,42 @@
+<div class="profile-container">
+    <div *ngIf="user">
+      <h1>Welcome, {{ user.username }}!</h1>
+      <p>Here you can manage your PC builds and view your tracked components.</p>
+    </div>
+  
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>My Builds</mat-card-title>
+        <button mat-flat-button color="primary" routerLink="/my-builds/new" class="new-build-btn">
+          <mat-icon>add</mat-icon> Create New Build
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="isLoading" class="spinner-container">
+          <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+        </div>
+  
+        <div *ngIf="!isLoading && builds.length > 0">
+          <mat-list role="list">
+            <mat-list-item *ngFor="let build of builds" role="listitem">
+              <span matListItemTitle>{{ build.name }}</span>
+              <span matListItemLine>{{ build.totalPrice | currency }} - {{ build.components.length }} components</span>
+              <div class="build-actions">
+                <a mat-icon-button color="primary" [routerLink]="['/my-builds/edit', build._id]" matTooltip="Edit Build">
+                  <mat-icon>edit</mat-icon>
+                </a>
+                <button mat-icon-button color="warn" (click)="deleteBuild(build._id)" matTooltip="Delete Build">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </mat-list-item>
+          </mat-list>
+        </div>
+  
+        <div *ngIf="!isLoading && builds.length === 0" class="no-results">
+          <h3>You haven't created any builds yet.</h3>
+          <a mat-stroked-button color="primary" routerLink="/my-builds/new">Create your first build</a>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
